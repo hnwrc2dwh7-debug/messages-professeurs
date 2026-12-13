@@ -2,96 +2,96 @@
   "badgeAccueil": "✨ Un mot rien que pour vous",
   "titreAccueil": "Bienvenue ! Choisissez votre matière",
   "sousTitreAccueil": "Sélectionnez votre discipline puis saisissez le code inscrit sur votre papier.",
-  "piedDePage": "Merci pour cette belle année scolaire 💛",
+  "piedDePage": "Merci pour cette belle moitié d'année !  💛",
   "messageErreurCode": "Code incorrect pour cette matière. Vérifiez le code inscrit sur votre papier.",
   "matieres": [
     {
       "nom": "Français",
       "icone": "📚",
       "code": "MOLIERE",
-      "titre": "Merci pour le goût des mots !",
-      "message": "Cher(ère) professeur(e) de Français,\n\nMerci pour votre patience, votre passion pour la littérature et toutes vos explications qui ont rendu chaque texte vivant.\n\nGrâce à vous, j'ai appris à mieux m'exprimer et à apprécier la richesse de notre langue. Je vous souhaite de merveilleuses vacances !",
-      "signature": "Avec toute "
+      "titre": "Merci de nous avoir enseigné la langue de Molière !",
+      "message": "Merci beaucoup madame de nous avoir enseigné pendant cette demi-année, toutes ces  valeurs essentielles pour notre avenir. \n\nJe vous souhaite de très bonnes fêtes de fin d'année !",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "Mathématiques",
       "icone": "📐",
       "code": "PYTHAGORE",
-      "titre": "Merci de nous avoir appris à aimer la logique !",
-      "message": "Cher(ère) professeur(e) de Mathématiques,\n\nMême face aux équations les plus coriaces, vous avez toujours trouvé les mots justes pour nous encourager et nous montrer qu'il y avait toujours une solution.\n\nMerci pour votre bienveillance et votre humour en classe. Très bel été à vous !",
-      "signature": "Merci infiniment"
+      "titre": "Merci de nous avoir appris à calculer. ",
+      "message": "Merci monsieur pour cette moitié d'année passée avec vous.\nVous avez su nous apprendre à calculer dans l'humour et la joie.\n\nPassez de très bonnes fêtes de fin d'année. ",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "Histoire-Géo",
       "icone": "🌍",
       "code": "CHRONO",
       "titre": "Un grand merci pour tous ces voyages !",
-      "message": "Cher(ère) professeur(e) d'Histoire-Géographie,\n\nVos cours ont toujours été passionnants et pleins d'anecdotes qui aident à comprendre le monde d'hier et d'aujourd'hui.\n\nMerci pour votre énergie et votre écoute tout au long de l'année !",
-      "signature": "Bien chaleureusement"
+      "message": "Merci beaucoup monsieur de nous avoir fait voyager à travers différentes époques tout au long de cette moitié d'année. Vous avez su nous faire apprendre dans la joie et l'humour. \n\nJe vous remercie et vous souhaite de très bonnes fêtes de fin d'année.   ",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "Physique-Chimie",
       "icone": "⚗️",
       "code": "ATOME",
       "titre": "Une année pleine de belles réactions !",
-      "message": "Cher(ère) professeur(e) de Physique-Chimie,\n\nMerci pour toutes les expériences en classe et pour votre manière claire d'expliquer les phénomènes qui nous entourent.\n\nVous avez su éveiller notre curiosité scientifique à chaque séance. Bonnes vacances bien méritées !",
-      "signature": "Merci pour tout"
+      "message": "Merci beaucoup madame de nous avoir fait apprendre avec bon humeur. Vous êtes une professeure formidable avec une joie de vivre communicante ! \n\nPassez de très bonnes fêtes de fin d'année !",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "SVT",
       "icone": "🌿",
       "code": "CELLULE",
       "titre": "Merci pour cette découverte du vivant !",
-      "message": "Cher(ère) professeur(e) de SVT,\n\nObserver, comprendre la nature et le corps humain avec vous a été un vrai plaisir cette année.\n\nMerci pour votre gentillesse et votre pédagogie. Je vous souhaite un très bel été !",
-      "signature": "Avec toute ma reconnaissance"
+      "message": "\n\nObserver, comprendre la nature et le corps humain avec vous a été un vrai plaisir cette moitié d'année .\n\nMerci pour votre gentillesse et votre pédagogie. \n\nJe vous souhaite de très bonnes fêtes de fin d'année !",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "Anglais",
       "icone": "🇬🇧",
       "code": "LONDON",
-      "titre": "Thank you so much for this great year!",
-      "message": "Cher(ère) professeur(e) d'Anglais,\n\nMerci pour votre dynamisme, votre accent et votre façon de nous mettre en confiance à l'oral.\n\nJ'ai fait de vrais progrès grâce à vos encouragements. Have a wonderful summer!",
-      "signature": "See you soon!"
+      "titre": "Big ben. ",
+      "message": "Thank you for your dynamism, your accent and the way you put us at ease orally.\n\nHave a very good holiday season.",
+      "signature": "warmly, Tom. "
     },
     {
       "nom": "Espagnol",
       "icone": "🇪🇸",
       "code": "SOL",
       "titre": "¡Muchas gracias por todo!",
-      "message": "Cher(ère) professeur(e) d'Espagnol,\n\nMerci pour votre bonne humeur contagieuse et tout ce que vous nous avez fait découvrir sur la langue et la culture hispanique.\n\nJe vous souhaite des vacances ensoleillées et reposantes !",
-      "signature": "¡Feliz verano!"
+      "message": "Muchas gracias, señora, por haberme ayudado a superar este comienzo de año y por acompañarnos.\n\n¡Que tengas unas muy bonitas fiestas de fin de año!\n\n¡Feliz Navidad!🎄",
+      "signature": "Cordialmente, Tom. "
     },
     {
       "nom": "Technologie",
       "icone": "⚙️",
       "code": "CIRCUIT",
       "titre": "Merci pour tous ces projets passionnants !",
-      "message": "Cher(ère) professeur(e) de Technologie,\n\nImaginer, concevoir et tester nos projets avec vos conseils a rendu chaque cours concret et motivant.\n\nMerci pour votre patience et votre aide précieuse tout au long de l'année !",
-      "signature": "Un grand merci"
+      "message": "tout vos conseils ont rendu chaque cours concret et motivant.\n\nMerci pour votre patience et votre aide précieuse. \n\nPassez de très bonnes fêtes de fin d'année !",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "EPS",
       "icone": "🏅",
       "code": "PODIUM",
       "titre": "Merci pour l'énergie et l'esprit d'équipe !",
-      "message": "Cher(ère) professeur(e) d'EPS,\n\nMerci de nous avoir poussés à nous dépasser dans la bonne humeur et le respect des autres.\n\nVos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles vacances sportives et reposantes !",
-      "signature": "Bravo et merci !"
+      "message": "Merci beaucoup de m'avoir aidé à surmonter mes problèmes et à m'avoir aidé à me surpasser dans tous les sports. \n\nPassez de très bonnes fêtes de fin d'année. ",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "Arts plastiques",
       "icone": "🎨",
       "code": "PALETTE",
       "titre": "Merci d'avoir fait vibrer notre créativité !",
-      "message": "Cher(ère) professeur(e) d'Arts plastiques,\n\nMerci pour votre bienveillance, vos idées inspirantes et la liberté que vous nous avez laissée pour imaginer et créer.\n\nVos cours ont apporté plein de couleurs à cette année. Je vous souhaite un très bel été !",
-      "signature": "Avec toute ma créativité"
+      "message": "Merci beaucoup madame de nous avoir appris à s'exprimer et à créer. \n\nPassez de très bonnes fêtes de fin d'année !",
+      "signature": "Cordialement, Tom. "
     },
     {
       "nom": "Musique",
       "icone": "🎵",
       "code": "MELODIE",
       "titre": "Merci pour cette année en harmonie !",
-      "message": "Cher(ère) professeur(e) d'Éducation musicale,\n\nMerci pour votre enthousiasme, votre bonne humeur et toutes les musiques que vous nous avez fait découvrir et chanter.\n\nJe vous souhaite de merveilleuses vacances pleines de belles notes !",
-      "signature": "En musique et avec le sourire"
+      "message": "Merci pour votre enthousiasme, votre bonne humeur et toutes les musiques que vous nous avez fait découvrir et chanter.\n\nJe vous souhaites de très belles fêtes de fin d'année",
+      "signature": "Cordialement, Tom. "
     }
   ]
 }
