@@ -1068,18 +1068,20 @@ Vos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles va
         launchSparkles();
       }
 
-      // Initialisation de la page d'accueil à partir de DONNEES_SITE
+      let donneesActives = DONNEES_SITE;
+
+      // Initialisation de la page d'accueil à partir des données actives (data.json ou repli)
       function initHome() {
-        homeBadge.textContent = DONNEES_SITE.badgeAccueil || "";
-        homeBadge.style.display = DONNEES_SITE.badgeAccueil ? "inline-flex" : "none";
-        homeTitle.textContent = DONNEES_SITE.titreAccueil;
-        homeSubtitle.textContent = DONNEES_SITE.sousTitreAccueil;
-        footerNote.textContent = DONNEES_SITE.piedDePage || "";
-        footerNote.style.display = DONNEES_SITE.piedDePage ? "block" : "none";
+        homeBadge.textContent = donneesActives.badgeAccueil || "";
+        homeBadge.style.display = donneesActives.badgeAccueil ? "inline-flex" : "none";
+        homeTitle.textContent = donneesActives.titreAccueil || "Bienvenue !";
+        homeSubtitle.textContent = donneesActives.sousTitreAccueil || "";
+        footerNote.textContent = donneesActives.piedDePage || "";
+        footerNote.style.display = donneesActives.piedDePage ? "block" : "none";
 
         subjectsGrid.innerHTML = "";
 
-        DONNEES_SITE.matieres.forEach((matiere) => {
+        (donneesActives.matieres || []).forEach((matiere) => {
           const card = document.createElement("button");
           card.type = "button";
           card.className = "subject-card";
@@ -1102,6 +1104,22 @@ Vos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles va
         });
       }
 
+      // Charge data.json en direct (mis à jour par le site de gestion) avec repli intégré
+      async function chargerDonnees() {
+        try {
+          const response = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+          if (response.ok) {
+            const remoteData = await response.json();
+            if (remoteData && Array.isArray(remoteData.matieres)) {
+              donneesActives = remoteData;
+            }
+          }
+        } catch (_err) {
+          // Repli silencieux sur DONNEES_SITE si ouvert hors-ligne en fichier local
+        }
+        initHome();
+      }
+
       // Validation stricte du code pour LA matière sélectionnée uniquement
       codeForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -1117,7 +1135,7 @@ Vos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles va
 
         if (enteredCode !== expectedCode) {
           triggerCodeError(
-            DONNEES_SITE.messageErreurCode || "Code incorrect pour cette matière."
+            donneesActives.messageErreurCode || "Code incorrect pour cette matière."
           );
           return;
         }
@@ -1148,7 +1166,7 @@ Vos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles va
       });
 
       // Lancement
-      initHome();
+      chargerDonnees();
     })();
   </script>
 </body>

@@ -1,0 +1,81 @@
+{
+  "badgeAccueil": "✨ Un mot rien que pour vous",
+  "titreAccueil": "Bienvenue ! Choisissez votre matière",
+  "sousTitreAccueil": "Sélectionnez votre discipline puis saisissez le code inscrit sur votre papier.",
+  "piedDePage": "Merci pour cette belle année scolaire 💛",
+  "messageErreurCode": "Code incorrect pour cette matière. Vérifiez le code inscrit sur votre papier.",
+  "matieres": [
+    {
+      "nom": "Français",
+      "icone": "📚",
+      "code": "MOLIERE",
+      "titre": "Merci pour le goût des mots !",
+      "message": "Cher(ère) professeur(e) de Français,\n\nMerci pour votre patience, votre passion pour la littérature et toutes vos explications qui ont rendu chaque texte vivant.\n\nGrâce à vous, j'ai appris à mieux m'exprimer et à apprécier la richesse de notre langue. Je vous souhaite de merveilleuses vacances !",
+      "signature": "Avec toute ma gratitude"
+    },
+    {
+      "nom": "Mathématiques",
+      "icone": "📐",
+      "code": "PYTHAGORE",
+      "titre": "Merci de nous avoir appris à aimer la logique !",
+      "message": "Cher(ère) professeur(e) de Mathématiques,\n\nMême face aux équations les plus coriaces, vous avez toujours trouvé les mots justes pour nous encourager et nous montrer qu'il y avait toujours une solution.\n\nMerci pour votre bienveillance et votre humour en classe. Très bel été à vous !",
+      "signature": "Merci infiniment"
+    },
+    {
+      "nom": "Histoire-Géo",
+      "icone": "🌍",
+      "code": "CHRONO",
+      "titre": "Un grand merci pour tous ces voyages !",
+      "message": "Cher(ère) professeur(e) d'Histoire-Géographie,\n\nVos cours ont toujours été passionnants et pleins d'anecdotes qui aident à comprendre le monde d'hier et d'aujourd'hui.\n\nMerci pour votre énergie et votre écoute tout au long de l'année !",
+      "signature": "Bien chaleureusement"
+    },
+    {
+      "nom": "Physique-Chimie",
+      "icone": "⚗️",
+      "code": "ATOME",
+      "titre": "Une année pleine de belles réactions !",
+      "message": "Cher(ère) professeur(e) de Physique-Chimie,\n\nMerci pour toutes les expériences en classe et pour votre manière claire d'expliquer les phénomènes qui nous entourent.\n\nVous avez su éveiller notre curiosité scientifique à chaque séance. Bonnes vacances bien méritées !",
+      "signature": "Merci pour tout"
+    },
+    {
+      "nom": "SVT",
+      "icone": "🌿",
+      "code": "CELLULE",
+      "titre": "Merci pour cette découverte du vivant !",
+      "message": "Cher(ère) professeur(e) de SVT,\n\nObserver, comprendre la nature et le corps humain avec vous a été un vrai plaisir cette année.\n\nMerci pour votre gentillesse et votre pédagogie. Je vous souhaite un très bel été !",
+      "signature": "Avec toute ma reconnaissance"
+    },
+    {
+      "nom": "Anglais",
+      "icone": "🇬🇧",
+      "code": "LONDON",
+      "titre": "Thank you so much for this great year!",
+      "message": "Cher(ère) professeur(e) d'Anglais,\n\nMerci pour votre dynamisme, votre accent et votre façon de nous mettre en confiance à l'oral.\n\nJ'ai fait de vrais progrès grâce à vos encouragements. Have a wonderful summer!",
+      "signature": "See you soon!"
+    },
+    {
+      "nom": "Espagnol",
+      "icone": "🇪🇸",
+      "code": "SOL",
+      "titre": "¡Muchas gracias por todo!",
+      "message": "Cher(ère) professeur(e) d'Espagnol,\n\nMerci pour votre bonne humeur contagieuse et tout ce que vous nous avez fait découvrir sur la langue et la culture hispanique.\n\nJe vous souhaite des vacances ensoleillées et reposantes !",
+      "signature": "¡Feliz verano!"
+    },
+    {
+      "nom": "Technologie",
+      "icone": "⚙️",
+      "code": "CIRCUIT",
+      "titre": "Merci pour tous ces projets passionnants !",
+      "message": "Cher(ère) professeur(e) de Technologie,\n\nImaginer, concevoir et tester nos projets avec vos conseils a rendu chaque cours concret et motivant.\n\nMerci pour votre patience et votre aide précieuse tout au long de l'année !",
+      "signature": "Un grand merci"
+    },
+    {
+      "nom": "EPS",
+      "icone": "🏅",
+      "code": "PODIUM",
+      "titre": "Merci pour l'énergie et l'esprit d'équipe !",
+      "message": "Cher(ère) professeur(e) d'EPS,\n\nMerci de nous avoir poussés à nous dépasser dans la bonne humeur et le respect des autres.\n\nVos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles vacances sportives et reposantes !",
+      "signature": "Bravo et merci !"
+    }
+  ]
+}
