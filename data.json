@@ -76,6 +76,22 @@
       "titre": "Merci pour l'énergie et l'esprit d'équipe !",
       "message": "Cher(ère) professeur(e) d'EPS,\n\nMerci de nous avoir poussés à nous dépasser dans la bonne humeur et le respect des autres.\n\nVos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles vacances sportives et reposantes !",
       "signature": "Bravo et merci !"
+    },
+    {
+      "nom": "Arts plastiques",
+      "icone": "🎨",
+      "code": "PALETTE",
+      "titre": "Merci d'avoir fait vibrer notre créativité !",
+      "message": "Cher(ère) professeur(e) d'Arts plastiques,\n\nMerci pour votre bienveillance, vos idées inspirantes et la liberté que vous nous avez laissée pour imaginer et créer.\n\nVos cours ont apporté plein de couleurs à cette année. Je vous souhaite un très bel été !",
+      "signature": "Avec toute ma créativité"
+    },
+    {
+      "nom": "Musique",
+      "icone": "🎵",
+      "code": "MELODIE",
+      "titre": "Merci pour cette année en harmonie !",
+      "message": "Cher(ère) professeur(e) d'Éducation musicale,\n\nMerci pour votre enthousiasme, votre bonne humeur et toutes les musiques que vous nous avez fait découvrir et chanter.\n\nJe vous souhaite de merveilleuses vacances pleines de belles notes !",
+      "signature": "En musique et avec le sourire"
     }
   ]
 }
