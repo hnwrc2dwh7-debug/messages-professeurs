@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef4ff" />
+  <title>Un petit mot pour vous</title>
+
+  <!-- Polices modernes (avec repli élégant sur les polices système si hors-ligne) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       VARIABLES & DESIGN SYSTEM (Style moderne, lumineux, glassmorphism)
+       ========================================================================= */
+    :root {
+      --bg-base: #f4f7fc;
+      --text-primary: #1a2238;
+      --text-secondary: #53607c;
+      --text-muted: #7c89a6;
+
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 12px 36px -8px rgba(31, 49, 98, 0.10),
+                      0 2px 6px rgba(31, 49, 98, 0.04);
+      --glass-shadow-hover: 0 18px 40px -10px rgba(59, 91, 219, 0.18),
+                            0 4px 10px rgba(31, 49, 98, 0.06);
+
+      --accent: #4c6ef5;
+      --accent-dark: #3b5bdb;
+      --accent-soft: rgba(76, 110, 245, 0.12);
+
+      --error: #e03131;
+      --error-bg: rgba(224, 49, 49, 0.09);
+      --error-border: rgba(224, 49, 49, 0.35);
+
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       ARRIÈRE-PLAN LUMINEUX & ORBES FLOUTÉS
+       ========================================================================= */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(110% 80% at 10% 0%, #e4eeff 0%, transparent 55%),
+        radial-gradient(90% 70% at 95% 15%, #fce7f3 0%, transparent 55%),
+        radial-gradient(95% 80% at 50% 100%, #e0f7fa 0%, transparent 60%),
+        #f7f9fe;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(64px);
+      opacity: 0.65;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #c7d9ff;
+      top: -80px;
+      left: -70px;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: #ffd6e7;
+      top: 28%;
+      right: -90px;
+      animation: floatOrb 20s ease-in-out infinite alternate-reverse;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: #c8f1ec;
+      bottom: -100px;
+      left: 15%;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, 28px) scale(1.08); }
+    }
+
+    /* =========================================================================
+       CONTENEUR PRINCIPAL (MOBILE-FIRST)
+       ========================================================================= */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding:
+        calc(24px + env(safe-area-inset-top))
+        18px
+        calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Gestion des écrans */
+    .screen {
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes screenFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =========================================================================
+       CARTE VERRE DÉPOLI (GLASSMORPHISM)
+       ========================================================================= */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* =========================================================================
+       ÉCRAN 1 : ACCUEIL & GRILLE DES MATIÈRES
+       ========================================================================= */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 6px 8px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 14px rgba(76, 110, 245, 0.10);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 6.2vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 38ch;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    @media (min-width: 500px) {
+      .subjects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .subject-card {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 112px;
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .subject-card:hover {
+      background: var(--glass-bg-strong);
+      box-shadow: var(--glass-shadow-hover);
+      border-color: rgba(76, 110, 245, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .subject-card:active {
+      transform: scale(0.96);
+    }
+
+    .subject-card:focus-visible {
+      outline: 3px solid rgba(76, 110, 245, 0.45);
+      outline-offset: 2px;
+    }
+
+    .subject-icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      line-height: 1;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(31, 49, 98, 0.07);
+    }
+
+    .subject-name {
+      font-size: 0.94rem;
+      font-weight: 650;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       ÉCRAN 2 : VÉRIFICATION DU CODE SECRET
+       ========================================================================= */
+    .code-panel {
+      padding: 26px 22px 28px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-back {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 8px rgba(31, 49, 98, 0.05);
+      transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-primary);
+    }
+
+    .btn-back:active {
+      transform: scale(0.96);
+    }
+
+    .selected-subject-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .selected-icon-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      font-size: 2.15rem;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow: 0 10px 24px rgba(76, 110, 245, 0.12);
+    }
+
+    .selected-subject-header h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .selected-subject-header p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .code-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 4px;
+    }
+
+    .code-input {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(155, 173, 212, 0.45);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .code-input::placeholder {
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-weight: 400;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .code-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(76, 110, 245, 0.16);
+    }
+
+    .code-input.is-error {
+      border-color: var(--error);
+      background: #fff8f8;
+      box-shadow: 0 0 0 4px rgba(224, 49, 49, 0.12);
+    }
+
+    .error-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--error);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: 14px;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    /* Animation de secousse en cas de mauvais code */
+    .shake {
+      animation: shakeX 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shakeX {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-7px); }
+      40%, 60% { transform: translateX(7px); }
+    }
+
+    .btn-primary {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #5c7cfa 0%, #3b5bdb 100%);
+      border: none;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 24px -6px rgba(59, 91, 219, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+      box-shadow: 0 14px 28px -6px rgba(59, 91, 219, 0.52);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* =========================================================================
+       ÉCRAN 3 : MESSAGE PERSONNALISÉ (AVEC ANIMATION D'OUVERTURE)
+       ========================================================================= */
+    .message-wrapper {
+      position: relative;
+    }
+
+    .message-card {
+      position: relative;
+      overflow: hidden;
+      padding: 32px 24px 28px;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-xl);
+      box-shadow:
+        0 24px 54px -14px rgba(31, 49, 98, 0.16),
+        0 4px 12px rgba(31, 49, 98, 0.05);
+      transform-origin: center top;
+    }
+
+    /* Animation d'ouverture fluide et élégante de la carte */
+    .screen.active .message-card {
+      animation: cardReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.92);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Ruban lumineux subtil en haut de la carte */
+    .message-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #748ffc, #da77f2, #63e6be);
+    }
+
+    .message-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .message-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-radius: var(--radius-pill);
+      animation: fadeUpSoft 0.55s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .message-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 5.4vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--text-primary);
+      animation: fadeUpSoft 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .message-divider {
+      width: 52px;
+      height: 3px;
+      margin: 20px auto 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, rgba(76, 110, 245, 0.25), rgba(76, 110, 245, 0.75), rgba(76, 110, 245, 0.25));
+      animation: fadeUpSoft 0.6s 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .message-body {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: #2c3650;
+      white-space: pre-line; /* Préserve automatiquement vos sauts de ligne */
+      animation: fadeUpSoft 0.65s 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .message-signature {
+      margin-top: 24px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--accent-dark);
+      white-space: pre-line;
+      animation: fadeUpSoft 0.65s 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .message-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      animation: fadeUpSoft 0.65s 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 18px rgba(31, 49, 98, 0.06);
+      transition: background-color 0.2s ease, transform 0.16s ease, color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes fadeUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Confettis doux lors de l'ouverture du message */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .sparkle {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      opacity: 0;
+      animation: burst 1.25s cubic-bezier(0.12, 0.8, 0.28, 1) forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot));
+      }
+    }
+
+    /* Pied de page discret */
+    .footer-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Respect de la préférence de réduction des animations */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fond lumineux animé -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Calque de particules douces à l'ouverture du message -->
+  <div id="sparkles-layer" class="sparkles-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- =======================================================================
+         ÉCRAN 1 : PAGE D'ACCUEIL (CHOIX DE LA MATIÈRE)
+         ======================================================================= -->
+    <section id="screen-home" class="screen active" aria-labelledby="home-title">
+      <header class="hero">
+        <div id="home-badge" class="hero-badge"></div>
+        <h1 id="home-title"></h1>
+        <p id="home-subtitle"></p>
+      </header>
+
+      <div id="subjects-grid" class="subjects-grid" role="list"></div>
+
+      <p id="footer-note" class="footer-note"></p>
+    </section>
+
+    <!-- =======================================================================
+         ÉCRAN 2 : VÉRIFICATION DU CODE SECRET
+         ======================================================================= -->
+    <section id="screen-code" class="screen" aria-labelledby="code-subject-title">
+      <div id="code-panel" class="glass-panel code-panel">
+        <div class="top-bar">
+          <button type="button" id="btn-back-home" class="btn-back" aria-label="Retour au choix des matières">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            Retour
+          </button>
+        </div>
+
+        <div class="selected-subject-header">
+          <div id="code-subject-icon" class="selected-icon-wrap" aria-hidden="true"></div>
+          <h2 id="code-subject-title"></h2>
+          <p>Entrez le code secret indiqué sur votre carte pour découvrir votre message.</p>
+        </div>
+
+        <form id="code-form" class="code-form" novalidate>
+          <div class="input-group">
+            <label for="secret-code-input" class="input-label">Votre code secret</label>
+            <input
+              id="secret-code-input"
+              class="code-input"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              enterkeyhint="done"
+              placeholder="Ex : MOLIERE"
+              required
+            />
+          </div>
+
+          <div id="code-error" class="error-banner" role="alert" aria-live="polite"></div>
+
+          <button type="submit" class="btn-primary">Ouvrir mon message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ÉCRAN 3 : AFFICHAGE DU MESSAGE PERSONNALISÉ
+         ======================================================================= -->
+    <section id="screen-message" class="screen" aria-labelledby="message-title">
+      <div class="message-wrapper">
+        <article class="message-card">
+          <header class="message-header">
+            <div id="message-subject-pill" class="message-pill"></div>
+            <h2 id="message-title" class="message-title"></h2>
+          </header>
+
+          <div class="message-divider" aria-hidden="true"></div>
+
+          <p id="message-body" class="message-body"></p>
+
+          <p id="message-signature" class="message-signature"></p>
+        </article>
+
+        <div class="message-actions">
+          <button type="button" id="btn-return-home" class="btn-ghost">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            Retour aux matières
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       ✏️  ZONE DE PERSONNALISATION (VOUS N'AVEZ BESOIN DE MODIFIER QUE CET OBJET)
+       =========================================================================
+       Conseils rapides :
+       - Les codes ne tiennent pas compte des majuscules/minuscules ni des espaces
+         avant/après (ex : "moliere" et "MOLIERE" fonctionnent tous les deux).
+       - Pour écrire un message sur plusieurs lignes, utilisez les accents graves `...`
+         et sautez simplement des lignes comme dans un texte normal.
+       - Pour AJOUTER une matière : copiez-collez un bloc { ... }, dans "matieres".
+       - Pour SUPPRIMER une matière : effacez simplement son bloc { ... }, .
+       - Le champ "signature" est facultatif (laissez "" si vous ne voulez rien afficher).
+       ========================================================================= */
+    const DONNEES_SITE = {
+      badgeAccueil: "✨ Un mot rien que pour vous",
+      titreAccueil: "Bienvenue ! Choisissez votre matière",
+      sousTitreAccueil: "Sélectionnez votre discipline puis saisissez le code inscrit sur votre papier.",
+      piedDePage: "Merci pour cette belle année scolaire 💛",
+      messageErreurCode: "Code incorrect pour cette matière. Vérifiez le code inscrit sur votre papier.",
+
+      matieres: [
+        {
+          nom: "Français",
+          icone: "📚",
+          code: "MOLIERE",
+          titre: "Merci pour le goût des mots !",
+          message: `Cher(ère) professeur(e) de Français,
+
+Merci pour votre patience, votre passion pour la littérature et toutes vos explications qui ont rendu chaque texte vivant.
+
+Grâce à vous, j'ai appris à mieux m'exprimer et à apprécier la richesse de notre langue. Je vous souhaite de merveilleuses vacances !`,
+          signature: "Avec toute ma gratitude"
+        },
+        {
+          nom: "Mathématiques",
+          icone: "📐",
+          code: "PYTHAGORE",
+          titre: "Merci de nous avoir appris à aimer la logique !",
+          message: `Cher(ère) professeur(e) de Mathématiques,
+
+Même face aux équations les plus coriaces, vous avez toujours trouvé les mots justes pour nous encourager et nous montrer qu'il y avait toujours une solution.
+
+Merci pour votre bienveillance et votre humour en classe. Très bel été à vous !`,
+          signature: "Merci infiniment"
+        },
+        {
+          nom: "Histoire-Géo",
+          icone: "🌍",
+          code: "CHRONO",
+          titre: "Un grand merci pour tous ces voyages !",
+          message: `Cher(ère) professeur(e) d'Histoire-Géographie,
+
+Vos cours ont toujours été passionnants et pleins d'anecdotes qui aident à comprendre le monde d'hier et d'aujourd'hui.
+
+Merci pour votre énergie et votre écoute tout au long de l'année !`,
+          signature: "Bien chaleureusement"
+        },
+        {
+          nom: "Physique-Chimie",
+          icone: "⚗️",
+          code: "ATOME",
+          titre: "Une année pleine de belles réactions !",
+          message: `Cher(ère) professeur(e) de Physique-Chimie,
+
+Merci pour toutes les expériences en classe et pour votre manière claire d'expliquer les phénomènes qui nous entourent.
+
+Vous avez su éveiller notre curiosité scientifique à chaque séance. Bonnes vacances bien méritées !`,
+          signature: "Merci pour tout"
+        },
+        {
+          nom: "SVT",
+          icone: "🌿",
+          code: "CELLULE",
+          titre: "Merci pour cette découverte du vivant !",
+          message: `Cher(ère) professeur(e) de SVT,
+
+Observer, comprendre la nature et le corps humain avec vous a été un vrai plaisir cette année.
+
+Merci pour votre gentillesse et votre pédagogie. Je vous souhaite un très bel été !`,
+          signature: "Avec toute ma reconnaissance"
+        },
+        {
+          nom: "Anglais",
+          icone: "🇬🇧",
+          code: "LONDON",
+          titre: "Thank you so much for this great year!",
+          message: `Cher(ère) professeur(e) d'Anglais,
+
+Merci pour votre dynamisme, votre accent et votre façon de nous mettre en confiance à l'oral.
+
+J'ai fait de vrais progrès grâce à vos encouragements. Have a wonderful summer!`,
+          signature: "See you soon!"
+        },
+        {
+          nom: "Espagnol",
+          icone: "🇪🇸",
+          code: "SOL",
+          titre: "¡Muchas gracias por todo!",
+          message: `Cher(ère) professeur(e) d'Espagnol,
+
+Merci pour votre bonne humeur contagieuse et tout ce que vous nous avez fait découvrir sur la langue et la culture hispanique.
+
+Je vous souhaite des vacances ensoleillées et reposantes !`,
+          signature: "¡Feliz verano!"
+        },
+        {
+          nom: "Technologie",
+          icone: "⚙️",
+          code: "CIRCUIT",
+          titre: "Merci pour tous ces projets passionnants !",
+          message: `Cher(ère) professeur(e) de Technologie,
+
+Imaginer, concevoir et tester nos projets avec vos conseils a rendu chaque cours concret et motivant.
+
+Merci pour votre patience et votre aide précieuse tout au long de l'année !`,
+          signature: "Un grand merci"
+        },
+        {
+          nom: "EPS",
+          icone: "🏅",
+          code: "PODIUM",
+          titre: "Merci pour l'énergie et l'esprit d'équipe !",
+          message: `Cher(ère) professeur(e) d'EPS,
+
+Merci de nous avoir poussés à nous dépasser dans la bonne humeur et le respect des autres.
+
+Vos cours étaient une vraie bouffée d'oxygène chaque semaine. Très belles vacances sportives et reposantes !`,
+          signature: "Bravo et merci !"
+        }
+      ]
+    };
+
+    /* =========================================================================
+       ⚙️  LOGIQUE DE L'APPLICATION (INUTILE DE MODIFIER EN DESSOUS)
+       ========================================================================= */
+    (() => {
+      // Références DOM
+      const screens = {
+        home: document.getElementById("screen-home"),
+        code: document.getElementById("screen-code"),
+        message: document.getElementById("screen-message")
+      };
+
+      const homeBadge = document.getElementById("home-badge");
+      const homeTitle = document.getElementById("home-title");
+      const homeSubtitle = document.getElementById("home-subtitle");
+      const footerNote = document.getElementById("footer-note");
+      const subjectsGrid = document.getElementById("subjects-grid");
+
+      const codePanel = document.getElementById("code-panel");
+      const codeSubjectIcon = document.getElementById("code-subject-icon");
+      const codeSubjectTitle = document.getElementById("code-subject-title");
+      const codeForm = document.getElementById("code-form");
+      const codeInput = document.getElementById("secret-code-input");
+      const codeError = document.getElementById("code-error");
+      const btnBackHome = document.getElementById("btn-back-home");
+
+      const messageSubjectPill = document.getElementById("message-subject-pill");
+      const messageTitle = document.getElementById("message-title");
+      const messageBody = document.getElementById("message-body");
+      const messageSignature = document.getElementById("message-signature");
+      const btnReturnHome = document.getElementById("btn-return-home");
+      const sparklesLayer = document.getElementById("sparkles-layer");
+
+      let selectedSubject = null;
+
+      // Normalisation souple du code (ignore majuscules/minuscules et espaces autour)
+      function normalizeCode(value) {
+        return String(value || "").trim().toUpperCase();
+      }
+
+      // Changement d'écran fluide
+      function showScreen(targetKey) {
+        Object.entries(screens).forEach(([key, el]) => {
+          el.classList.toggle("active", key === targetKey);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Affiche l'erreur + animation de secousse
+      function triggerCodeError(text) {
+        codeError.textContent = text;
+        codeError.classList.add("visible");
+        codeInput.classList.add("is-error");
+
+        // Relance proprement l'animation de secousse même lors d'erreurs répétées
+        codePanel.classList.remove("shake");
+        void codePanel.offsetWidth;
+        codePanel.classList.add("shake");
+
+        codeInput.focus();
+        codeInput.select();
+      }
+
+      function clearCodeError() {
+        codeError.textContent = "";
+        codeError.classList.remove("visible");
+        codeInput.classList.remove("is-error");
+      }
+
+      // Petites particules lumineuses festives à l'ouverture d'un message
+      function launchSparkles() {
+        sparklesLayer.innerHTML = "";
+        const colors = ["#5c7cfa", "#da77f2", "#63e6be", "#ffd43b", "#ff8787"];
+        const count = 22;
+
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement("span");
+          dot.className = "sparkle";
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const distance = 90 + Math.random() * 140;
+          const tx = Math.cos(angle) * distance;
+          const ty = Math.sin(angle) * distance - 30;
+          const rot = `${Math.floor(Math.random() * 360 - 180)}deg`;
+
+          dot.style.backgroundColor = colors[i % colors.length];
+          dot.style.setProperty("--tx", `${tx.toFixed(1)}px`);
+          dot.style.setProperty("--ty", `${ty.toFixed(1)}px`);
+          dot.style.setProperty("--rot", rot);
+          dot.style.animationDelay = `${(Math.random() * 0.14).toFixed(2)}s`;
+
+          sparklesLayer.appendChild(dot);
+        }
+
+        window.setTimeout(() => {
+          sparklesLayer.innerHTML = "";
+        }, 1600);
+      }
+
+      // Ouvre l'écran de saisie du code pour une matière donnée
+      function openCodeScreen(subject) {
+        selectedSubject = subject;
+        codeSubjectIcon.textContent = subject.icone || "✨";
+        codeSubjectTitle.textContent = subject.nom;
+        codeInput.value = "";
+        codeInput.placeholder = "Saisissez votre code";
+        clearCodeError();
+        showScreen("code");
+
+        // Focus légèrement différé pour ne pas perturber l'animation sur smartphone
+        window.setTimeout(() => {
+          codeInput.focus();
+        }, 220);
+      }
+
+      // Affiche le message personnalisé correspondant
+      function openMessageScreen(subject) {
+        messageSubjectPill.textContent = `${subject.icone ? subject.icone + " " : ""}${subject.nom}`;
+        messageTitle.textContent = subject.titre;
+        messageBody.textContent = subject.message;
+
+        if (subject.signature && subject.signature.trim() !== "") {
+          messageSignature.textContent = subject.signature;
+          messageSignature.style.display = "block";
+        } else {
+          messageSignature.textContent = "";
+          messageSignature.style.display = "none";
+        }
+
+        showScreen("message");
+        launchSparkles();
+      }
+
+      // Initialisation de la page d'accueil à partir de DONNEES_SITE
+      function initHome() {
+        homeBadge.textContent = DONNEES_SITE.badgeAccueil || "";
+        homeBadge.style.display = DONNEES_SITE.badgeAccueil ? "inline-flex" : "none";
+        homeTitle.textContent = DONNEES_SITE.titreAccueil;
+        homeSubtitle.textContent = DONNEES_SITE.sousTitreAccueil;
+        footerNote.textContent = DONNEES_SITE.piedDePage || "";
+        footerNote.style.display = DONNEES_SITE.piedDePage ? "block" : "none";
+
+        subjectsGrid.innerHTML = "";
+
+        DONNEES_SITE.matieres.forEach((matiere) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "subject-card";
+          card.setAttribute("role", "listitem");
+
+          const iconEl = document.createElement("span");
+          iconEl.className = "subject-icon";
+          iconEl.setAttribute("aria-hidden", "true");
+          iconEl.textContent = matiere.icone || "✨";
+
+          const nameEl = document.createElement("span");
+          nameEl.className = "subject-name";
+          nameEl.textContent = matiere.nom;
+
+          card.appendChild(iconEl);
+          card.appendChild(nameEl);
+
+          card.addEventListener("click", () => openCodeScreen(matiere));
+          subjectsGrid.appendChild(card);
+        });
+      }
+
+      // Validation stricte du code pour LA matière sélectionnée uniquement
+      codeForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!selectedSubject) return;
+
+        const enteredCode = normalizeCode(codeInput.value);
+        const expectedCode = normalizeCode(selectedSubject.code);
+
+        if (!enteredCode) {
+          triggerCodeError("Veuillez saisir votre code secret.");
+          return;
+        }
+
+        if (enteredCode !== expectedCode) {
+          triggerCodeError(
+            DONNEES_SITE.messageErreurCode || "Code incorrect pour cette matière."
+          );
+          return;
+        }
+
+        // Code valide pour cette matière précise
+        codeInput.blur();
+        clearCodeError();
+        openMessageScreen(selectedSubject);
+      });
+
+      // Efface l'erreur dès que le professeur retape un caractère
+      codeInput.addEventListener("input", () => {
+        if (codeError.classList.contains("visible")) {
+          clearCodeError();
+        }
+      });
+
+      // Boutons de retour
+      btnBackHome.addEventListener("click", () => {
+        selectedSubject = null;
+        clearCodeError();
+        showScreen("home");
+      });
+
+      btnReturnHome.addEventListener("click", () => {
+        selectedSubject = null;
+        showScreen("home");
+      });
+
+      // Lancement
+      initHome();
+    })();
+  </script>
+</body>
+</html>
